@@ -996,12 +996,16 @@ body::before {
   line-height: 1.4;
 }
 .gh-login {
+  display: inline-block;
   font-family: var(--serif);
   font-size: 9px;
   letter-spacing: 0.14em;
   color: #a89b89;
   margin-top: 2px;
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
+.gh-login:hover { color: var(--brown-deep); }
 
 .gh-stats {
   display: flex;
