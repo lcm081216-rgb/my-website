@@ -216,6 +216,82 @@
   </div>
  </section>
 
+ <!-- GitHub 实时主页卡片 -->
+ <section class="card card-gh smooth-reveal" id="github" aria-labelledby="ghTitle">
+  <div class="card-head gh-head">
+   <a class="gh-mark" href="https://github.com/lcm081216-rgb" target="_blank" rel="noopener" aria-label="打开李宸铭的 GitHub 主页">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+   </a>
+   <h2 id="ghTitle">GitHub</h2>
+   <span class="card-rule"></span>
+   <span class="gh-live" data-gh-live title="每 5 分钟自动同步 GitHub 数据"><i></i><span data-gh-live-text>实时同步</span></span>
+  </div>
+
+  <div class="gh-profile">
+   <img class="gh-avatar" src="https://avatars.githubusercontent.com/u/266071820?v=4" alt="GitHub 头像" width="46" height="46" referrerpolicy="no-referrer">
+   <div class="gh-id">
+    <p class="gh-name">chenming li</p>
+    <p class="gh-login">@lcm081216-rgb</p>
+   </div>
+   <dl class="gh-stats">
+    <div><dt>公开仓库</dt><dd data-gh-repos>8</dd></div>
+    <div><dt>最近更新</dt><dd data-gh-updated>今天</dd></div>
+   </dl>
+   <a class="gh-profile-link" href="https://github.com/lcm081216-rgb" target="_blank" rel="noopener">主页<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </div>
+
+  <div class="gh-grid" data-gh-featured>
+   <a class="gh-project" href="https://github.com/lcm081216-rgb/flow-todo" target="_blank" rel="noopener" data-repo="flow-todo">
+    <span class="gh-project-top"><span class="gh-project-title">待办事项</span><span class="gh-project-repo">flow-todo</span></span>
+    <span class="gh-project-desc">Flow Todo，多级树形的待办事项工具。</span>
+    <span class="gh-project-meta"><i class="gh-lang" data-lang="TypeScript"></i><span data-lang-label>TypeScript</span><span class="gh-sep">·</span><span data-updated>更新于 4 个月前</span></span>
+   </a>
+
+   <a class="gh-project" href="https://github.com/lcm081216-rgb/FramePick" target="_blank" rel="noopener" data-repo="FramePick">
+    <span class="gh-project-top"><span class="gh-project-title">帧取</span><span class="gh-project-repo">FramePick</span></span>
+    <span class="gh-project-desc">从视频中截取静帧，导出为照片的 Windows 应用。</span>
+    <span class="gh-project-meta"><i class="gh-lang" data-lang="JavaScript"></i><span data-lang-label>JavaScript</span><span class="gh-sep">·</span><span data-updated>更新于 2 天前</span></span>
+   </a>
+
+   <a class="gh-project" href="https://github.com/lcm081216-rgb/Xue" target="_blank" rel="noopener" data-repo="Xue">
+    <span class="gh-project-top"><span class="gh-project-title">XUE</span><span class="gh-project-repo">Xue</span></span>
+    <span class="gh-project-desc">词不达意，黑白歌词页。</span>
+    <span class="gh-project-meta"><i class="gh-lang" data-lang="HTML"></i><span data-lang-label>HTML</span><span class="gh-sep">·</span><span data-updated>更新于 今天</span></span>
+   </a>
+
+   <a class="gh-project" href="https://photoliam.netlify.app/" target="_blank" rel="noopener" data-repo="photo-portfolio">
+    <span class="gh-project-top"><span class="gh-project-title">Photo Site</span><span class="gh-project-repo">photo-portfolio</span></span>
+    <span class="gh-project-desc">photoliam.netlify.app，站内画廊通向的地方。</span>
+    <span class="gh-project-meta"><i class="gh-lang" data-lang="SCSS"></i><span data-lang-label>SCSS</span><span class="gh-sep">·</span><span data-updated>更新于 5 个月前</span></span>
+   </a>
+  </div>
+
+  <button class="gh-more" type="button" aria-expanded="false" aria-controls="ghMorePanel" data-gh-more>
+   <span>更多项目 <b data-gh-more-count>3</b></span>
+   <svg class="gh-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+
+  <div class="gh-more-panel" id="ghMorePanel" data-gh-panel inert>
+   <div class="gh-more-inner">
+    <div data-gh-more-list>
+     <a class="gh-row" href="https://github.com/lcm081216-rgb/my-website" target="_blank" rel="noopener" data-repo="my-website">
+      <span class="gh-row-main"><span class="gh-row-name">个人主页<span class="gh-row-repo">my-website</span></span><span class="gh-row-desc">你正在看的这一页。</span></span>
+      <span class="gh-row-meta"><i class="gh-lang" data-lang="CSS"></i><span data-lang-label>CSS</span><span class="gh-sep">·</span><span data-updated>更新于 今天</span></span>
+     </a>
+     <a class="gh-row" href="https://github.com/lcm081216-rgb/liamphoto" target="_blank" rel="noopener" data-repo="liamphoto">
+      <span class="gh-row-main"><span class="gh-row-name">Liam Photo<span class="gh-row-repo">liamphoto</span></span><span class="gh-row-desc">liamphoto.vercel.app，另一处摄影页面。</span></span>
+      <span class="gh-row-meta"><i class="gh-lang" data-lang="CSS"></i><span data-lang-label>CSS</span><span class="gh-sep">·</span><span data-updated>更新于 8 个月前</span></span>
+     </a>
+     <a class="gh-row" href="https://github.com/lcm081216-rgb/Liam-s-story" target="_blank" rel="noopener" data-repo="Liam-s-story">
+      <span class="gh-row-main"><span class="gh-row-name">Liam's Story<span class="gh-row-repo">Liam-s-story</span></span><span class="gh-row-desc">更早的一页个人故事。</span></span>
+      <span class="gh-row-meta"><i class="gh-lang"></i><span data-lang-label>—</span><span class="gh-sep">·</span><span data-updated>更新于 8 个月前</span></span>
+     </a>
+    </div>
+    <a class="gh-all" href="https://github.com/lcm081216-rgb?tab=repositories" target="_blank" rel="noopener">在 GitHub 查看全部仓库<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+   </div>
+  </div>
+ </section>
+
  <!-- 07 联系方式 -->
  <section class="card smooth-reveal" id="contact">
   <div class="card-head">
