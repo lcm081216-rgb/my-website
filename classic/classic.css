@@ -1,0 +1,893 @@
+/* 全局重置 */
+* {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+body {
+ /* 兼容性更好的字体 */
+ font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+ font-weight: 300;
+ line-height: 1.8;
+ color: #2d2d2d;
+ background-color: #fdfaf6;
+ -webkit-font-smoothing: antialiased;
+ -moz-osx-font-smoothing: grayscale;
+}
+
+header, main, footer {
+ max-width: 720px;
+ margin: 0 auto;
+ padding: 0 24px;
+}
+
+header {
+ text-align: center;
+ margin-top: 80px;
+ margin-bottom: 50px;
+}
+
+.avatar {
+ width: 110px;
+ height: 110px;
+ border-radius: 50%;
+ object-fit: cover;
+ margin-bottom: 24px;
+ box-shadow: 0 8px 24px rgba(180, 160, 140, 0.2); 
+ border: 3px solid #fff;
+}
+
+h1 {
+ font-size: 28px;
+ font-weight: 300;
+ letter-spacing: 4px;
+ margin-bottom: 8px;
+}
+
+.subtitle {
+ color: #8b7d6b;
+ font-size: 13px;
+ letter-spacing: 2px;
+}
+
+section {
+ margin-bottom: 56px;
+ background: #fff;
+ padding: 32px;
+ border-radius: 16px;
+ box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+}
+
+h2 {
+ font-size: 15px;
+ font-weight: 400;
+ color: #5a5a5a;
+ border-bottom: 1px solid #e8e4df;
+ padding-bottom: 12px;
+ margin-bottom: 24px;
+ letter-spacing: 2px;
+}
+
+/* ========== 时间线 - 曲线图形化 ========== */
+.timeline {
+ position: relative;
+ height: 120px;
+ margin: 20px 0;
+}
+
+.timeline-line {
+ position: absolute;
+ top: 50%;
+ left: 5%;
+ right: 5%;
+ height: 3px;
+ background: linear-gradient(90deg, #d4c4b0 0%, #8b7d6b 50%, #d4c4b0 100%);
+ border-radius: 2px;
+}
+
+.timeline-node {
+ position: absolute;
+ top: 50%;
+ transform: translate(-50%, -50%);
+ width: 48px;
+ height: 48px;
+ background: #fff;
+ border: 2px solid #8b7d6b;
+ border-radius: 50%;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ font-size: 10px;
+ cursor: pointer;
+ transition: all 0.3s ease;
+}
+
+.timeline-node:hover {
+ background: #8b7d6b;
+ color: #fff;
+ transform: translate(-50%, -50%) scale(1.15);
+}
+
+.timeline-node::after {
+ content: attr(data-label);
+ position: absolute;
+ bottom: -24px;
+ font-size: 11px;
+ color: #9a8f7f;
+ white-space: nowrap;
+}
+
+/* 节点位置 - 4个节点 */
+.timeline-node:nth-child(2) { left: 90%; background: #8b7d6b; color: #fff; }
+.timeline-node:nth-child(3) { left: 63%; }
+.timeline-node:nth-child(4) { left: 36%; }
+.timeline-node:nth-child(5) { left: 10%; }
+
+/* ========== 爱好卡片 - 照片展示 ========== */
+.hobbies-grid {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 16px;
+ justify-content: center;
+}
+
+.hobby-card {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 10px;
+ padding: 12px;
+ background: linear-gradient(145deg, #f8f5f1, #fff);
+ border-radius: 16px;
+ cursor: pointer;
+ transition: all 0.3s ease;
+ min-width: 100px;
+}
+
+.hobby-card:hover {
+ transform: translateY(-4px);
+ box-shadow: 0 8px 20px rgba(139, 125, 107, 0.15);
+}
+
+.hobby-img {
+ width: 80px;
+ height: 80px;
+ object-fit: cover;
+ border-radius: 12px;
+ background: #e8dfd5;
+}
+
+.hobby-name {
+ font-size: 12px;
+ color: #6b6b6b;
+}
+
+/* ========== 画廊入口 - 图形化 ========== */
+.gallery入口 {
+ display: block;
+ text-decoration: none;
+ color: inherit;
+}
+
+.gallery-cover {
+ position: relative;
+ height: 180px;
+ border-radius: 12px;
+ overflow: hidden;
+ background: linear-gradient(135deg, #e8dfd5 0%, #d4c4b0 100%);
+ margin-bottom: 16px;
+}
+
+.gallery-preview {
+ display: flex;
+ gap: 8px;
+ padding: 16px;
+ justify-content: center;
+}
+
+.gallery-preview img {
+ width: 80px;
+ height: 110px;
+ object-fit: cover;
+ border-radius: 6px;
+ transform: rotate(-3deg);
+ box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.gallery-preview img:nth-child(2) {
+ transform: rotate(2deg) translateY(-10px);
+}
+
+.gallery-preview img:nth-child(3) {
+ transform: rotate(-1deg) translateX(-5px);
+}
+
+.gallery-info {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 12px 16px;
+ background: #f5f0eb;
+ border-radius: 8px;
+}
+
+.gallery-title {
+ font-size: 14px;
+ color: #4a4a4a;
+ font-weight: 400;
+}
+
+.gallery-arrow {
+ font-size: 18px;
+ color: #8b7d6b;
+}
+
+.gallery入口:hover .gallery-info {
+ background: #e8dfd5;
+}
+
+/* ========== 歌曲/地点列表 ========== */
+.song-list, .place-list {
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+}
+
+.song-item, .place-item {
+ padding: 10px 14px;
+ background: #f8f5f1;
+ border-radius: 8px;
+ font-size: 13px;
+ color: #5a5a5a;
+}
+
+.split-layout {
+ display: flex;
+ gap: 30px;
+}
+
+.split-item {
+ flex: 1;
+}
+
+h3 {
+ font-size: 13px;
+ font-weight: 400;
+ margin-bottom: 12px;
+ color: #7a7a7a;
+}
+
+@media (max-width: 500px) {
+ .split-layout { flex-direction: column; }
+}
+
+/* ========== 联系方式 ========== */
+.contact-grid {
+ display: flex;
+ gap: 16px;
+ flex-wrap: wrap;
+ justify-content: center;
+}
+
+.contact-card {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ padding: 16px 24px;
+ background: #f8f5f1;
+ border-radius: 12px;
+ text-decoration: none;
+ color: #4a4a4a;
+ font-size: 14px;
+ transition: all 0.3s ease;
+ min-width: 200px;
+}
+
+.contact-card:hover {
+ background: #e8dfd5;
+ transform: translateY(-2px);
+}
+
+.contact-icon {
+ font-size: 12px;
+ padding: 4px 10px;
+ background: #8b7d6b;
+ color: #fff;
+ border-radius: 6px;
+ font-weight: 400;
+}
+
+.contact-text {
+ color: #4a4a4a;
+}
+
+/* ========== 页脚 ========== */
+footer {
+ text-align: center;
+ font-size: 11px;
+ color: #b5a99a;
+ margin-bottom: 60px;
+ padding-top: 30px;
+}
+
+/* ========== 流畅动画 ========== */
+.smooth-reveal {
+ opacity: 0;
+ transform: translateY(25px);
+ transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), 
+ transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smooth-reveal.visible {
+ opacity: 1;
+ transform: translateY(0);
+}
+
+/* 背景纹理 */
+body::before {
+ content: "";
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background-image: 
+ radial-gradient(circle at 20% 30%, rgba(255,248,240,0.8) 0%, transparent 50%),
+ radial-gradient(circle at 80% 70%, rgba(240,235,230,0.6) 0%, transparent 50%);
+ pointer-events: none;
+ z-index: -1;
+}
+/* ========== 我的足迹 - 中国地图 ========== */
+.map-container {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+}
+
+.map-wrapper {
+  width: 100%;
+  height: 380px;
+  background: #f8f5f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.china-map-svg {
+  width: 90%;
+  height: 90%;
+  max-width: 600px;
+  max-height: 400px;
+  display: block;
+}
+
+.china-map-svg path {
+  fill: #f5f5f5;
+  stroke: #000;
+  stroke-width: 0.3px;
+  transition: all 0.3s ease;
+  cursor: crosshair;
+}
+
+.china-map-svg path:hover {
+  fill: #e8e4df;
+  stroke-width: 0.5px;
+}
+
+.china-map-svg path.visited {
+  fill: #8b7d6b;
+}
+
+.china-map-svg path.visited:hover {
+  fill: #7a6d5d !important;
+}
+
+.map-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  background: #fff;
+  border-top: 1px solid #e8e4df;
+}
+
+.map-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: 300;
+  color: #8b7d6b;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #9a8f7f;
+}
+
+.map-legend {
+  display: flex;
+  gap: 24px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6b6b6b;
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid #000;
+}
+
+.legend-dot.visited {
+  background: #8b7d6b;
+}
+
+.legend-dot.unvisited {
+  background: #f5f5f5;
+}
+
+.legend-text {
+  font-size: 12px;
+  color: #9a8f7f;
+}
+
+/* ========== 我的足迹 - 中国地图 ========== */
+.map-container {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+}
+
+.map-wrapper {
+  width: 100%;
+  height: 380px;
+  background: #f8f5f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.china-map-svg {
+  width: 90%;
+  height: 90%;
+  max-width: 600px;
+  max-height: 400px;
+  display: block;
+}
+
+.china-map-svg path {
+  fill: #f5f5f5;
+  stroke: #000;
+  stroke-width: 0.3px;
+  transition: all 0.3s ease;
+  cursor: crosshair;
+}
+
+.china-map-svg path:hover {
+  fill: #e8e4df;
+  stroke-width: 0.5px;
+}
+
+.china-map-svg path.visited {
+  fill: #8b7d6b;
+}
+
+.china-map-svg path.visited:hover {
+  fill: #7a6d5d !important;
+}
+
+.map-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  background: #fff;
+  border-top: 1px solid #e8e4df;
+}
+
+.map-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: 300;
+  color: #8b7d6b;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #9a8f7f;
+}
+
+.map-legend {
+  display: flex;
+  gap: 24px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6b6b6b;
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid #000;
+}
+
+.legend-dot.visited {
+  background: #8b7d6b;
+}
+
+.legend-dot.unvisited {
+  background: #f5f5f5;
+}
+
+.legend-text {
+  font-size: 12px;
+  color: #9a8f7f;
+}
+/* ========== 我的世界足迹 ========== */
+.world-map-container {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+}
+
+.world-map-wrapper {
+  width: 100%;
+  height: 420px;
+  background: #f8f5f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.world-map-svg {
+  width: 95%;
+  height: 95%;
+  max-width: 900px;
+  max-height: 450px;
+  display: block;
+}
+
+.world-map-svg path {
+  fill: #f5f5f5;
+  stroke: #000;
+  stroke-width: 0.3px;
+  transition: all 0.3s ease;
+  cursor: crosshair;
+}
+
+.world-map-svg path:hover {
+  fill: #e8e4df;
+}
+
+.world-map-svg path.visited {
+  fill: #8b7d6b !important;
+}
+
+.world-map-svg path.visited:hover {
+  fill: #7a6d5d !important;
+}
+
+.world-map-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  background: #fff;
+  border-top: 1px solid #e8e4df;
+}
+
+.world-map-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.world-stat-number {
+  font-size: 24px;
+  font-weight: 300;
+  color: #8b7d6b;
+}
+
+.world-stat-label {
+  font-size: 14px;
+  color: #9a8f7f;
+}
+
+.world-map-legend {
+  display: flex;
+  gap: 24px;
+}
+
+.world-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6b6b6b;
+}
+
+.world-legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid #000;
+}
+
+.world-legend-dot.visited {
+  background: #8b7d6b;
+}
+
+.world-legend-dot.unvisited {
+  background: #f5f5f5;
+}
+
+.world-legend-text {
+  font-size: 12px;
+  color: #9a8f7f;
+}
+/* ========== 爱好弹窗 ========== */
+.hobby-modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+}
+
+.hobby-modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hobby-modal-content {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.hobby-modal-close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  font-size: 28px;
+  font-weight: 300;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.hobby-modal-close:hover {
+  color: #333;
+}
+
+.hobby-modal-content h2 {
+  font-size: 18px;
+  font-weight: 400;
+  color: #5a5a5a;
+  border-bottom: 1px solid #e8e4df;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.hobby-modal-body {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.hobby-modal-body img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.hobby-modal-body img:hover {
+  transform: scale(1.03);
+}
+
+.hobby-modal-body img.full-width {
+  grid-column: span 2;
+  aspect-ratio: 2/1;
+}
+/* 建议替换原有的弹窗样式 */
+#hobbyModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* 稍微深一点更有质感 */
+    display: none;
+    justify-content: center;
+    align-items: flex-start; /* 重要：改为顶部对齐 */
+    overflow-y: auto;        /* 重要：背景层允许滚动 */
+    z-index: 2000;
+}
+
+#hobbyModal.active {
+    display: flex;
+}
+
+.hobby-modal-content {
+    background: #fff;
+    width: 90%;
+    max-width: 700px;
+    margin: 40px auto;      /* 重要：上下留出间距 */
+    padding: 30px;
+    border-radius: 12px;
+    position: relative;
+}
+
+/* 图片样式优化 */
+#hobbyModalBody img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+/* 解决弹窗不能滚动的问题 */
+#hobbyModal {
+    overflow-y: auto !important; /* 强制允许垂直滚动 */
+    align-items: flex-start !important; /* 确保内容从顶部开始显示 */
+    padding-top: 50px; /* 顶部留一点呼吸空间 */
+}
+
+.hobby-modal-content {
+    margin-bottom: 50px; /* 底部也留一点空间 */
+}
+/* ========== 爱好弹窗新增加的样式 (毛玻璃效果) ========== */
+
+/* 1. 给遮罩层加上毛玻璃 */
+#hobbyModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 将背景色设为半透明，才能透出下面的内容进行模糊 */
+    background-color: rgba(0, 0, 0, 0.4) !important; 
+    display: none;
+    justify-content: center;
+    align-items: flex-start !important; /* 保持顶部对齐，方便滚动 */
+    overflow-y: auto !important;        /* 强制允许垂直滚动 */
+    z-index: 2000;
+    
+    /* 🌟 毛玻璃核心代码：对遮罩层后面的内容进行模糊 */
+    -webkit-backdrop-filter: blur(10px) !important; /* 兼容 Safari */
+    backdrop-filter: blur(10px) !important;         /* 标准语法 */
+    
+    padding-top: 50px;
+    transition: opacity 0.3s ease; /* 优雅的淡入淡出 */
+}
+
+#hobbyModal.active {
+    display: flex;
+}
+
+/* 2. 弹窗内容的微调 */
+.hobby-modal-content {
+    background: rgba(255, 255, 255, 0.9); /* 内容白框也设为半透明，更好看 */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* 加一个细细的白边 */
+    width: 90%;
+    max-width: 700px;
+    margin: 0 auto 50px auto; /* 底部留白 */
+    padding: 30px;
+    border-radius: 16px; /* 更圆润的角 */
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* 深邃的阴影，浮起来的感觉 */
+}
+
+/* 3. 图片的优雅显示 */
+#hobbyModalBody img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    transition: transform 0.3s ease; /* 鼠标悬停有个小动画 */
+}
+
+#hobbyModalBody img:hover {
+    transform: scale(1.02); /* 鼠标悬停稍微放大 */
+}
+
+/* 访问次数标记 */
+.visit-marker {
+  opacity: 0.9;
+  pointer-events: none;
+}
+.visit-marker circle {
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+}
+.visit-marker text {
+  pointer-events: none;
+}
+
+/* 颜色深度 - 访问次数 */
+.china-map-svg path.level-0 { fill: #f5f5f5; }
+.china-map-svg path.level-1 { fill: #d4c8bc; }
+.china-map-svg path.level-2 { fill: #b8a999; }
+.china-map-svg path.level-3 { fill: #9c8a76; }
+.china-map-svg path.level-4 { fill: #8b7d6b; }
+.china-map-svg path.level-5 { fill: #7a6d5d; }
+
+.china-map-svg path.level-0:hover { fill: #e8e4df; }
+.china-map-svg path.level-1:hover,
+.china-map-svg path.level-2:hover,
+.china-map-svg path.level-3:hover,
+.china-map-svg path.level-4:hover,
+.china-map-svg path.level-5:hover { filter: brightness(0.9); }
+
+/* 归档页返回新版的悬浮入口 */
+.classic-back {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(24, 21, 16, 0.08);
+  box-shadow: 0 10px 30px -14px rgba(24, 21, 16, 0.35);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #5b554c;
+  text-decoration: none;
+  transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+.classic-back:hover { color: #16130e; background: #fff; transform: translateY(-1px); }
+@media (max-width: 520px) { .classic-back { right: 14px; bottom: 14px; padding: 9px 14px; } }

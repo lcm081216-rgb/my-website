@@ -3,214 +3,379 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>李宸铭的个人主页</title>
+ <title>李宸铭 · 个人主页</title>
+ <meta name="description" content="李宸铭的个人主页 —— 南京。教育、爱好、摄影、足迹与偏爱。">
+ <meta name="theme-color" content="#FAF8F5">
  <link rel="icon" href="assets/avatar.jpg" type="image/jpeg">
  <link rel="stylesheet" href="style.css">
+ <script src="script.js" defer></script>
 </head>
-<body>
+<body class="light-edition">
 
- <header class="smooth-reveal">
- <img src="assets/avatar.jpg" alt="Avatar" class="avatar">
- 
- <h1>李宸铭</h1>
- 
- <p class="subtitle">南京 · 17岁</p>
+ <!-- 图标库 -->
+ <svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.6 6.7 7.2 5.4a2 2 0 0 0 2.4 0l7.2-5.4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.4c0 3.7-3.8 6.7-8.5 6.7-1 0-2-.1-2.9-.4L4.5 19l1.2-3.2a6.3 6.3 0 0 1-1.7-4.4c0-3.7 3.8-6.7 8.5-6.7s8 3 8 6.7Z"/><path d="M8.6 10.6h.01M12.5 10.6h.01M16.4 10.6h.01"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M4 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6.5l10-2.2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12v15H7a2.5 2.5 0 0 0-2.5 2.5Z"/><path d="M4.5 20.5V5.5M8.5 7.5h7"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 4.5v15M16 4.5v15M3.5 9.5h4.5M16 9.5h4.5M3.5 14.5h4.5M16 14.5h4.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 6.5A2.5 2.5 0 0 0 12.5 4H6a2 2 0 0 0-2 2v6.5A2.5 2.5 0 0 0 6.5 15"/></symbol>
+ </svg>
+
+ <!-- 环境光层 -->
+ <div class="ambient" aria-hidden="true">
+  <span class="orb orb-a"></span>
+  <span class="orb orb-b"></span>
+  <span class="orb orb-c"></span>
+  <span class="grain"></span>
+  <span class="cursor-light" id="cursorLight"></span>
+ </div>
+
+ <!-- 阅读进度 -->
+ <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+ <!-- 顶部导航 -->
+ <nav class="dock" id="dock">
+  <a class="dock-brand" href="#top">李宸铭<span class="dock-brand-en">LI CHENMING</span></a>
+  <div class="dock-links">
+   <a href="#education" data-nav>教育</a>
+   <a href="#hobbies" data-nav>爱好</a>
+   <a href="#gallery" data-nav>光影</a>
+   <a href="#travel" data-nav>足迹</a>
+   <a href="#favorites" data-nav>偏爱</a>
+   <a href="#contact" data-nav>联系</a>
+  </div>
+ </nav>
+
+ <header class="hero" id="top">
+  <div class="hero-light" aria-hidden="true">
+   <span class="hero-pool"></span>
+   <span class="hero-column"></span>
+   <span class="beam beam-a"></span>
+   <span class="beam beam-b"></span>
+   <span class="ray r1"></span>
+   <span class="ray r2"></span>
+   <span class="ray r3"></span>
+  </div>
+  <span class="hero-thread" aria-hidden="true"><span class="thread-dot"></span></span>
+
+  <div class="hero-inner">
+   <p class="hero-eyebrow">
+    <span class="eyebrow-rule"></span>
+    <span>NANJING · CHINA</span>
+    <span class="eyebrow-rule"></span>
+   </p>
+
+   <div class="portrait">
+    <span class="portrait-halo" aria-hidden="true"></span>
+    <img src="assets/avatar.jpg" alt="李宸铭的头像" width="138" height="138">
+   </div>
+
+   <h1>李宸铭</h1>
+   <p class="hero-latin">LI&nbsp;&nbsp;CHENMING</p>
+   <p class="hero-sub">南京<span class="sep">/</span>十七岁</p>
+   <p class="hero-tags">摄影<span class="sep">·</span>旅行<span class="sep">·</span>数码</p>
+  </div>
+
+  <div class="hero-foot">
+   <span class="hero-meta">PORTFOLIO — 2026</span>
+   <a class="hero-scroll" href="#education">
+    <span class="hero-scroll-text">SCROLL</span>
+    <span class="hero-scroll-line" aria-hidden="true"></span>
+   </a>
+  </div>
  </header>
 
- <main>
- <!-- 教育轨迹 -->
- <section class="smooth-reveal">
- <h2>教育轨迹</h2>
- <div class="timeline">
- <div class="timeline-line"></div>
- <div class="timeline-node" data-label="高三">现在</div>
- <div class="timeline-node" data-label="国际部">金中河西</div>
- <div class="timeline-node" data-label="初中">汇文</div>
- <div class="timeline-node" data-label="小学">科睿小学</div>
- </div>
- <ul class="clean-list" style="margin-top: 20px;">
- <li><span class="label">高中：</span>金陵中学河西分校国际部</li>
- <li><span class="label">初中：</span>金陵汇文学校</li>
- <li><span class="label">小学：</span>南京市科睿小学</li>
- </ul>
- </section>
+ <main class="wrap">
 
- <!-- 爱好 -->
- <section class="smooth-reveal">
- <h2>我的爱好</h2>
- <div class="hobbies-grid">
- <div class="hobby-card">
- <img src="assets/hobby1.jpg" alt="摄影" class="hobby-img">
- <span class="hobby-name">摄影</span>
- </div>
- <div class="hobby-card">
- <img src="assets/hobby2.jpg" alt="旅游" class="hobby-img">
- <span class="hobby-name">旅游</span>
- </div>
- <div class="hobby-card">
- <img src="assets/hobby3.jpg" alt="骑车" class="hobby-img">
- <span class="hobby-name">骑车</span>
- </div>
- <div class="hobby-card">
- <img src="assets/hobby4.jpg" alt="主机游戏" class="hobby-img">
- <span class="hobby-name">主机游戏</span>
- </div>
- <div class="hobby-card">
- <img src="assets/hobby5.jpg" alt="画画" class="hobby-img">
- <span class="hobby-name">画画</span>
- </div>
- <div class="hobby-card">
- <img src="assets/hobby6.jpg" alt="滑雪" class="hobby-img">
- <span class="hobby-name">滑雪</span>
- </div>
- <div class="hobby-card">
- <img src="assets/hobby7.jpg" alt="数码" class="hobby-img">
- <span class="hobby-name">数码</span>
- </div>
- </div>
- </section>
-
- <!-- 画廊入口 -->
- <section class="smooth-reveal">
- <h2>光影记录</h2>
- <a href="https://photoliam.netlify.app/" target="_blank" class="gallery入口">
- <div class="gallery-cover">
- <div class="gallery-preview">
- <img src="assets/photo1.jpg" alt="作品1">
- <img src="assets/photo2.jpg" alt="作品2">
- <img src="assets/photo3.jpg" alt="作品3">
- </div>
- </div>
- <div class="gallery-info">
- <span class="gallery-title">进入画廊</span>
- <span class="gallery-arrow">→</span>
- </div>
- </a>
- </section>
-
- <!-- 我的足迹 -->
- <section class="smooth-reveal">
- <h2>我的足迹</h2>
- <div class="map-container">
-  <div id="mapWrapper" class="map-wrapper"></div>
-  <div class="map-footer">
-   <div class="map-stats">
-    <span class="stat-number">20</span>
-    <span class="stat-label">个地区</span>
+  <!-- 01 教育 -->
+  <section class="section reveal" id="education">
+   <div class="rail">
+    <span class="sec-no">01</span>
+    <h2>教育轨迹</h2>
+    <span class="sec-en">EDUCATION</span>
    </div>
-   <div class="map-legend">
-    <span class="legend-item">
-     <span class="legend-dot visited"></span>
-     <span class="legend-text">已去过</span>
-    </span>
-    <span class="legend-item">
-     <span class="legend-dot unvisited"></span>
-     <span class="legend-text">未去过</span>
-    </span>
+
+   <div class="section-body">
+    <ol class="tl">
+     <li class="tl-item">
+      <span class="tl-stage">小学<span class="tl-stage-en">PRIMARY</span></span>
+      <span class="tl-school">南京市科睿小学</span>
+     </li>
+     <li class="tl-item">
+      <span class="tl-stage">初中<span class="tl-stage-en">SECONDARY</span></span>
+      <span class="tl-school">金陵汇文学校</span>
+     </li>
+     <li class="tl-item">
+      <span class="tl-stage">国际部<span class="tl-stage-en">INTERNATIONAL</span></span>
+      <span class="tl-school">金陵中学河西分校国际部</span>
+     </li>
+     <li class="tl-item now">
+      <span class="tl-stage">现在<span class="tl-stage-en">PRESENT</span></span>
+      <span class="tl-school">高三<span class="tl-badge">ONGOING</span></span>
+     </li>
+    </ol>
    </div>
-  </div>
- </div>
- </section>
-  <!-- 我的世界足迹 -->
- <section class="smooth-reveal">
-  <h2>我的世界足迹</h2>
-  <div class="world-map-container">
-   <div id="worldMapWrapper" class="world-map-wrapper"></div>
-   <div class="world-map-footer">
-    <div class="world-map-stats">
-     <span class="world-stat-number">12</span>
-     <span class="world-stat-label">个国家</span>
-    </div>
-    <div class="world-map-legend">
-     <span class="world-legend-item">
-      <span class="world-legend-dot visited"></span>
-      <span class="world-legend-text">已去过</span>
-     </span>
-     <span class="world-legend-item">
-      <span class="world-legend-dot unvisited"></span>
-      <span class="world-legend-text">未去过</span>
-     </span>
+  </section>
+
+  <!-- 02 爱好 -->
+  <section class="section reveal" id="hobbies">
+   <div class="rail">
+    <span class="sec-no">02</span>
+    <h2>我的爱好</h2>
+    <span class="sec-en">INTERESTS</span>
+   </div>
+
+   <div class="section-body">
+    <div class="hobby-grid">
+     <button class="hobby hobby--hero" type="button" data-hobby="摄影">
+      <span class="hobby-frame">
+       <img src="assets/hobby1.jpg" alt="摄影" loading="lazy">
+       <span class="hobby-zoom"><svg class="icon"><use href="#i-arrow"/></svg></span>
+      </span>
+      <span class="hobby-cap"><span class="hobby-name">摄影</span><span class="hobby-en">PHOTOGRAPHY</span></span>
+     </button>
+     <button class="hobby" type="button" data-hobby="旅游">
+      <span class="hobby-frame">
+       <img src="assets/hobby2.jpg" alt="旅游" loading="lazy">
+       <span class="hobby-zoom"><svg class="icon"><use href="#i-arrow"/></svg></span>
+      </span>
+      <span class="hobby-cap"><span class="hobby-name">旅游</span><span class="hobby-en">TRAVEL</span></span>
+     </button>
+     <button class="hobby" type="button" data-hobby="骑车">
+      <span class="hobby-frame">
+       <img src="assets/hobby3.jpg" alt="骑车" loading="lazy">
+       <span class="hobby-zoom"><svg class="icon"><use href="#i-arrow"/></svg></span>
+      </span>
+      <span class="hobby-cap"><span class="hobby-name">骑车</span><span class="hobby-en">CYCLING</span></span>
+     </button>
+     <button class="hobby" type="button" data-hobby="主机游戏">
+      <span class="hobby-frame">
+       <img src="assets/hobby4.jpg" alt="主机游戏" loading="lazy">
+       <span class="hobby-zoom"><svg class="icon"><use href="#i-arrow"/></svg></span>
+      </span>
+      <span class="hobby-cap"><span class="hobby-name">主机游戏</span><span class="hobby-en">CONSOLE</span></span>
+     </button>
+     <button class="hobby" type="button" data-hobby="画画">
+      <span class="hobby-frame">
+       <img src="assets/hobby5.jpg" alt="画画" loading="lazy">
+       <span class="hobby-zoom"><svg class="icon"><use href="#i-arrow"/></svg></span>
+      </span>
+      <span class="hobby-cap"><span class="hobby-name">画画</span><span class="hobby-en">DRAWING</span></span>
+     </button>
+     <button class="hobby" type="button" data-hobby="滑雪">
+      <span class="hobby-frame">
+       <img src="assets/hobby6.jpg" alt="滑雪" loading="lazy">
+       <span class="hobby-zoom"><svg class="icon"><use href="#i-arrow"/></svg></span>
+      </span>
+      <span class="hobby-cap"><span class="hobby-name">滑雪</span><span class="hobby-en">SKIING</span></span>
+     </button>
+     <button class="hobby" type="button" data-hobby="数码">
+      <span class="hobby-frame">
+       <img src="assets/hobby7.jpg" alt="数码" loading="lazy">
+       <span class="hobby-zoom"><svg class="icon"><use href="#i-arrow"/></svg></span>
+      </span>
+      <span class="hobby-cap"><span class="hobby-name">数码</span><span class="hobby-en">GADGETS</span></span>
+     </button>
     </div>
    </div>
-  </div>
- </section>
- <!-- 偏爱 -->
- <section class="smooth-reveal">
- <h2>偏爱</h2>
- <div class="split-layout">
- <div class="split-item">
- <h3>喜欢的歌手</h3>
- <div class="song-list">
- <a href="https://lcm081216-rgb.github.io/Xue/" target="_blank">
-  <div class="song-item">🎵 薛之谦 ↗</div>
- </a>
- <div class="song-item">🎵 周杰伦</div>
- <div class="song-item">🎵 deca joins</div>
- </div>
- </div>
- <div class="split-item">
- <h3>想去的地方</h3>
- <div class="place-list">
- <div class="place-item">📍 西藏</div>
- <div class="place-item">📍 坦桑尼亚</div>
- <div class="place-item">📍 索科特拉</div>
- </div>
- </div>
- </div>
- <div class="split-layout" style="margin-top: 20px;">
- <div class="split-item">
- <h3>喜欢的书</h3>
- <div class="song-list">
- <div class="song-item">📖 恶意</div>
- <div class="song-item">📖 飞鸟集</div>
- <div class="song-item">📖 窄门</div>
- </div>
- </div>
- <div class="split-item">
- <h3>喜欢的电影</h3>
- <div class="place-list">
- <div class="place-item">🎬 朝圣之路</div>
- <div class="place-item">🎬 白日梦想家</div>
- <div class="place-item">🎬 变形金刚系列</div>
- </div>
- </div>
- </div>
+  </section>
 
- </section>
+  <!-- 03 光影记录 -->
+  <section class="section reveal" id="gallery">
+   <div class="rail">
+    <span class="sec-no">03</span>
+    <h2>光影记录</h2>
+    <span class="sec-en">JOURNAL</span>
+   </div>
 
- <!-- 联系方式 -->
- <section class="smooth-reveal">
- <h2>联系方式</h2>
- <div class="contact-grid">
- <a href="mailto:180578790@qq.com" class="contact-card">
- <span class="contact-icon">✉</span>
- <span class="contact-text">180578790@qq.com</span>
- </a>
- <div class="contact-card">
- <span class="contact-icon">WeChat</span>
- <span class="contact-text">mingming081216</span>
- </div>
- <div class="contact-card">
- <span class="contact-icon">QQ</span>
- <span class="contact-text">180578790</span>
- </div>
- </div>
- </section>
+   <div class="section-body">
+    <a class="gallery" href="https://photoliam.netlify.app/" target="_blank" rel="noopener">
+     <span class="gallery-stage">
+      <span class="gallery-sheen" aria-hidden="true"></span>
+      <span class="gallery-fan">
+       <img src="assets/photo1.jpg" alt="摄影作品一" loading="lazy" class="g1">
+       <img src="assets/photo2.jpg" alt="摄影作品二" loading="lazy" class="g2">
+       <img src="assets/photo3.jpg" alt="摄影作品三" loading="lazy" class="g3">
+      </span>
+     </span>
+     <span class="gallery-copy">
+      <span class="gallery-en">PHOTO ARCHIVE</span>
+      <span class="gallery-title">进入画廊</span>
+      <span class="gallery-desc">把光留在这里。相册、旅途，与那些没说完的瞬间。</span>
+      <span class="gallery-cta">
+       <span class="cta-text">开启画廊</span>
+       <span class="cta-circle"><svg class="icon"><use href="#i-arrow"/></svg></span>
+      </span>
+     </span>
+    </a>
+   </div>
+  </section>
+
+  <!-- 04 足迹 -->
+  <section class="section reveal" id="travel">
+   <div class="rail">
+    <span class="sec-no">04</span>
+    <h2>我的足迹</h2>
+    <span class="sec-en">FOOTPRINTS</span>
+   </div>
+
+   <div class="section-body">
+    <div class="maps">
+     <div class="map-card">
+      <div class="map-head">
+       <span class="map-title">中国<span class="map-title-en">CHINA</span></span>
+       <span class="map-count"><b data-count="20">20</b>个地区</span>
+      </div>
+      <div id="mapWrapper" class="map-stage">
+       <div class="map-skeleton" aria-hidden="true"></div>
+      </div>
+      <div class="map-foot">
+       <div class="legend">
+        <span class="legend-item"><span class="legend-dot visited"></span>已去过</span>
+        <span class="legend-item"><span class="legend-dot"></span>未去过</span>
+       </div>
+       <span class="map-hint">DARKER = MORE</span>
+      </div>
+     </div>
+
+     <div class="map-card">
+      <div class="map-head">
+       <span class="map-title">世界<span class="map-title-en">WORLD</span></span>
+       <span class="map-count"><b data-count="12">12</b>个国家</span>
+      </div>
+      <div id="worldMapWrapper" class="map-stage world-stage">
+       <div class="map-skeleton" aria-hidden="true"></div>
+      </div>
+      <div class="map-foot">
+       <div class="legend">
+        <span class="legend-item"><span class="legend-dot visited"></span>已去过</span>
+        <span class="legend-item"><span class="legend-dot"></span>未去过</span>
+       </div>
+       <span class="map-hint">SINCE 2010</span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- 05 偏爱 -->
+  <section class="section reveal" id="favorites">
+   <div class="rail">
+    <span class="sec-no">05</span>
+    <h2>偏爱</h2>
+    <span class="sec-en">FAVOURITES</span>
+   </div>
+
+   <div class="section-body">
+    <div class="pref-grid">
+     <article class="pref-col">
+      <h3><svg class="icon"><use href="#i-music"/></svg>喜欢的歌手</h3>
+      <ol class="pref-rows">
+       <li><a href="https://lcm081216-rgb.github.io/Xue/" target="_blank" rel="noopener">薛之谦<svg class="icon mini"><use href="#i-arrow"/></svg></a></li>
+       <li>周杰伦</li>
+       <li>deca joins</li>
+      </ol>
+     </article>
+     <article class="pref-col">
+      <h3><svg class="icon"><use href="#i-pin"/></svg>想去的地方</h3>
+      <ol class="pref-rows">
+       <li>西藏</li>
+       <li>坦桑尼亚</li>
+       <li>索科特拉</li>
+      </ol>
+     </article>
+     <article class="pref-col">
+      <h3><svg class="icon"><use href="#i-book"/></svg>喜欢的书</h3>
+      <ol class="pref-rows">
+       <li>恶意</li>
+       <li>飞鸟集</li>
+       <li>窄门</li>
+      </ol>
+     </article>
+     <article class="pref-col">
+      <h3><svg class="icon"><use href="#i-film"/></svg>喜欢的电影</h3>
+      <ol class="pref-rows">
+       <li>朝圣之路</li>
+       <li>白日梦想家</li>
+       <li>变形金刚系列</li>
+      </ol>
+     </article>
+    </div>
+   </div>
+  </section>
+
+  <!-- 06 联系 -->
+  <section class="section reveal" id="contact">
+   <div class="rail">
+    <span class="sec-no">06</span>
+    <h2>联系方式</h2>
+    <span class="sec-en">CONTACT</span>
+   </div>
+
+   <div class="section-body">
+    <div class="contact-grid">
+     <a class="contact" href="mailto:180578790@qq.com">
+      <span class="contact-icon"><svg class="icon"><use href="#i-mail"/></svg></span>
+      <span class="contact-copy">
+       <span class="contact-label">EMAIL</span>
+       <span class="contact-value">180578790@qq.com</span>
+      </span>
+      <svg class="icon mini contact-arrow"><use href="#i-arrow"/></svg>
+     </a>
+     <button class="contact" type="button" data-copy="mingming081216" data-tip="已复制微信号">
+      <span class="contact-icon"><svg class="icon"><use href="#i-chat"/></svg></span>
+      <span class="contact-copy">
+       <span class="contact-label">WECHAT</span>
+       <span class="contact-value">mingming081216</span>
+      </span>
+      <svg class="icon mini contact-arrow"><use href="#i-copy"/></svg>
+     </button>
+     <button class="contact" type="button" data-copy="180578790" data-tip="已复制 QQ 号">
+      <span class="contact-icon"><svg class="icon"><use href="#i-hash"/></svg></span>
+      <span class="contact-copy">
+       <span class="contact-label">QQ</span>
+       <span class="contact-value">180578790</span>
+      </span>
+      <svg class="icon mini contact-arrow"><use href="#i-copy"/></svg>
+     </button>
+    </div>
+   </div>
+  </section>
 
  </main>
 
- <footer class="smooth-reveal">
- <p>给我一些残余的力气 — 2026</p>
+ <footer class="foot">
+  <div class="wrap foot-inner">
+   <div class="foot-top">
+    <p class="foot-quote">给我一些残余的力气</p>
+    <p class="foot-note">把喜欢的事，慢慢做久一点。</p>
+   </div>
+   <div class="foot-bottom">
+    <span class="foot-copy">© 2026 李宸铭 · NANJING</span>
+    <span class="foot-edition">LIGHT EDITION</span>
+    <span class="foot-links">
+     <a href="classic/" aria-label="回退到经典版">经典版 / CLASSIC</a>
+     <a href="https://github.com/lcm081216-rgb/my-website" target="_blank" rel="noopener">GITHUB</a>
+    </span>
+   </div>
+  </div>
  </footer>
 
- <script src="script.js"></script>
-  <!-- 爱好弹窗 -->
- <div id="hobbyModal" class="hobby-modal">
-  <div class="hobby-modal-content">
-   <span class="hobby-modal-close">&times;</span>
+ <!-- 爱好弹窗 -->
+ <div id="hobbyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="hobbyModalTitle">
+  <div class="modal-card">
+   <button class="modal-close" type="button" aria-label="关闭">&times;</button>
+   <p class="modal-en">GALLERY</p>
    <h2 id="hobbyModalTitle"></h2>
-   <div id="hobbyModalBody" class="hobby-modal-body"></div>
+   <div id="hobbyModalBody" class="modal-body"></div>
   </div>
  </div>
+
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>
