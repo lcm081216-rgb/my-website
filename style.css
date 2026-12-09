@@ -1103,6 +1103,19 @@ body::before {
 .foot-classic:focus-visible { outline: 2px solid rgba(122, 116, 106, 0.55); outline-offset: 3px; }
 .foot-meta { white-space: normal; }
 @media (max-width: 720px) {
+  .lightfall::before {
+    background: linear-gradient(168deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.42) 26%,
+      rgba(255, 255, 255, 0.12) 42%,
+      rgba(255, 255, 255, 0) 58%);
+    filter: blur(10px);
+    opacity: 0.9;
+    inset: -8% -6%;
+  }
+  .lightfall::after { display: none; }
+}
+@media (max-width: 720px) {
   .foot-meta { font-size: 8.5px; letter-spacing: 0.14em; }
 }
 
@@ -1254,6 +1267,19 @@ body.is-locked { overflow: hidden; }
 }
 
 /* ========== 响应式 ========== */
+@media (max-width: 720px) {
+  .lightfall::before {
+    background: linear-gradient(168deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.42) 26%,
+      rgba(255, 255, 255, 0.12) 42%,
+      rgba(255, 255, 255, 0) 58%);
+    filter: blur(10px);
+    opacity: 0.9;
+    inset: -8% -6%;
+  }
+  .lightfall::after { display: none; }
+}
 @media (max-width: 720px) {
   .page { padding: 0 18px; }
 
