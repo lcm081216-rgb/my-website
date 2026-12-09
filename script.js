@@ -203,11 +203,67 @@
     });
   }
 
+  /* ---------- 指针柔光 ---------- */
+  function initPointerLight() {
+    var el = doc.querySelector('.pointer-light');
+    if (!el || reduceMotion) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    var targetX = window.innerWidth / 2;
+    var targetY = window.innerHeight * 0.32;
+    var x = targetX;
+    var y = targetY;
+    var active = false;
+
+    window.addEventListener('pointermove', function (e) {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!active) {
+        active = true;
+        x = targetX;
+        y = targetY;
+        el.classList.add('on');
+      }
+    }, { passive: true });
+
+    doc.addEventListener('mouseleave', function () {
+      el.classList.remove('on');
+      active = false;
+    });
+
+    (function loop() {
+      x += (targetX - x) * 0.075;
+      y += (targetY - y) * 0.075;
+      el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+      window.requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- 竖排边注轻微视差 ---------- */
+  function initRailParallax() {
+    var rail = doc.querySelector('.rail');
+    if (!rail || reduceMotion) return;
+    var ticking = false;
+    function update() {
+      var y = window.scrollY * -0.035;
+      rail.style.transform = 'translateY(calc(-50% + ' + y.toFixed(1) + 'px))';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }, { passive: true });
+    update();
+  }
+
   /* ---------- 启动 ---------- */
   doc.addEventListener('DOMContentLoaded', function () {
     initReveal();
     initMaps();
     initModal();
     initCopy();
+    initPointerLight();
+    initRailParallax();
   });
 })();
